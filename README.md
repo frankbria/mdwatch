@@ -95,12 +95,15 @@ Image paths are resolved relative to the markdown file.
 
 These are true of v0.1.0. Check the code before relying on any of them changing.
 
-- **Append-only.** mdwatch only renders text added to the end of the file. If the file is
-  edited or shortened (for example with `showboat pop`), the view doesn't change; restart
-  mdwatch to re-read it.
+- **Append-only.** mdwatch tracks only how long the file is, not what changed. Edits
+  aren't reconciled: a shortened file (for example after `showboat pop`) changes nothing
+  on screen, and a rewrite that makes the file longer can append a misleading fragment
+  (replacing `old` with `replacement` shows `acement`). Restart mdwatch to re-read the file.
 - **showboat image steps.** showboat records `showboat image` as a ```` ```bash {image} ````
-  fence. mdwatch doesn't recognize a fence with `{image}` after the language, so the
-  image and everything after it don't render.
+  fence. mdwatch only recognizes a language tag made of word characters, so that line
+  shows as text, and its closing fence opens a code block. The image and the notes after
+  it then appear inside that block, or nothing appears until the next fenced command
+  closes it. After that, rendering is normal again.
 - **No inline markdown.** Paragraph text is shown as written: `**bold**`, links and lists
   aren't styled. HTML comments, such as showboat's `<!-- showboat-id: … -->` line, show as
   plain text.
